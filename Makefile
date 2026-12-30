@@ -224,7 +224,8 @@ CXX = $(PSP_TOOL_BIN)/psp-g++
 INCDIR  = include $(PSP_PREFIX)/include/oslib/intraFont $(PSP_PREFIX)/include
 LIBDIR  = lib $(PSP_PREFIX)/lib
 
-LIBS = -lpspmpeg -lintraFont -lpsprtc -lpspwlan \
+INTRAFONT_LIB := $(if $(wildcard $(PSP_PREFIX)/lib/libintraFont.a),intraFont,intrafont)
+LIBS = -lpspmpeg -l$(INTRAFONT_LIB) -lpsprtc -lpspwlan \
        -lpspgum -lpspgu -lpspge -lpsppower \
        -lpspdebug -lpspdisplay -lpspctrl -lpspsdk -lc -lpng -lz -lm \
        -lpspnet -lpspnet_inet -lpspnet_apctl -lpspnet_resolver \
