@@ -1227,7 +1227,7 @@ host_select_loop:
         }
 
         SceCtrlData pad; void *frame = NULL;
-        u32 frame_decode_ts = 0;
+        unsigned int frame_decode_ts = 0;
         unsigned int remote_buttons_snapshot = g_remote_buttons;
 
         if (g_remote_app_exit_request) {
