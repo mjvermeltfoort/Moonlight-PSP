@@ -1643,7 +1643,7 @@ static int sunshine_launch_session(int target_appid)
     char session_url[256];
     char currentgame_val[16];
     char state_val[64];
-    char serverinfo_url[256];
+    char serverinfo_url[1088];
     int serverinfo_unknown = 0;
     int status_code;
     int current_game;
@@ -2982,7 +2982,7 @@ static int rtsp_options(int sock)
  */
 static int rtsp_describe(int sock, char *sdp_buf, int sdp_size)
 {
-    char request[512];
+    char request[544];
     char response[RTSP_BUF_SIZE];
     int ret;
     char *sdp_start;
