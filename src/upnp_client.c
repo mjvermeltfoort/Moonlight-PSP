@@ -709,13 +709,9 @@ static int compose_control_url(const char *desc_url,
         return -1;
     }
 
-    if (control_path[0] == '/') {
-        snprintf(out, out_size, "%s%s", origin, control_path);
-    } else {
-        snprintf(out, out_size, "%s/%s", origin, control_path);
-    }
-
-    out[out_size - 1] = '\0';
+    int written = snprintf(out, out_size, "%s%s%s", origin,
+                           control_path[0] == '/' ? "" : "/", control_path);
+    if (written < 0 || (size_t)written >= (size_t)out_size) return -1;
     return 0;
 }
 

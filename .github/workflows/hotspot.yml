@@ -14,7 +14,7 @@ jobs:
       - name: Build with PSPSDK
         run: |
           docker run --rm -v "$PWD:/src" -w /src pspdev/pspdev:latest \
-            make -j2 all RETAIL_BUILD=1 PSP_HARDWARE_AVC=1 PSP_AVC_UNIFIED_MAIN_MODE=1 PSP_VIDEO_FEC_PERCENT=35 PSP_VIDEO_FEC_MIN_REQUIRED=1 PSP_AUDIO_PACKET_DURATION_MS=40
+            make -k -j4 all RETAIL_BUILD=1 PSP_HARDWARE_AVC=1 PSP_AVC_UNIFIED_MAIN_MODE=1 PSP_VIDEO_FEC_PERCENT=35 PSP_VIDEO_FEC_MIN_REQUIRED=1 PSP_AUDIO_PACKET_DURATION_MS=40
           test -s EBOOT.PBP
           test -s moonlight_me_helper.prx
           mkdir -p dist/PSP/GAME/Moonlight
