@@ -545,7 +545,7 @@ int saveConfig(const PspConfig *config)
 
     writeString(fd, "\n[hosts]\n");
     for (index = 0; index < g_manual_host_count; index++) {
-        sprintf(line, "manual_host_%d = %s,%s\n",
+        snprintf(line, sizeof(line), "manual_host_%d = %.15s,%.17s\n",
                 index,
                 g_manual_hosts[index].ip,
                 g_manual_hosts[index].mac);

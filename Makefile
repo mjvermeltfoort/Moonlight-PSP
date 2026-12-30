@@ -309,3 +309,6 @@ $(TARGET).elf: $(OBJS) $(EXPORT_OBJ)
 	$(LINK.c) -B$(PSP_TOOL_BIN)/ @_link.rsp -o $@
 	$(PSP_TOOL_BIN)/psp-fixup-imports.exe $@
 endif
+
+# SDK-generated exports.c provides its own NULL definition.
+exports.o: CFLAGS := $(filter-out -include include/build_limits.h,$(CFLAGS))
