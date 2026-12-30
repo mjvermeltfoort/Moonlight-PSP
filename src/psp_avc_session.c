@@ -1,8 +1,6 @@
 #include "psp_avc_session.h"
 #include <pspkernel.h>
 #include <pspmodulemgr.h>
-/* Exported by ModuleMgrForUser but absent from some SDK headers. */
-extern SceUID sceKernelGetModuleId(void);
 #include <pspsysmem.h>
 #include <psputility.h>
 #include <malloc.h>
@@ -226,7 +224,9 @@ int psp_avc_session_open(PspAvcSession *s,const char *helper_path,
     /* The kernel helper patches Moonlight's late-bound imports from the
      * freshly loaded mpeg_vsh export table. It also rebinds the same import
      * stubs after a prior stream unloaded and reloaded this provider. */
-    r=AvcFixupModuleImports(sceKernelGetModuleId(),s->vsh_uid);
+    r=sceKernelGetModuleIdByAddress((const void *)&psp_avc_session_open);
+    if(r<0) goto fail;
+    r=AvcFixupModuleImports(r,s->vsh_uid);
     diag_log_write("AVC","mpeg_vsh import rebind result=%d provider=%08X",
                    r,(unsigned)s->vsh_uid);
     diag_log_flush();
