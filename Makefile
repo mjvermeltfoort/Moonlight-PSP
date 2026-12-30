@@ -54,7 +54,7 @@ MBEDTLS_LIBDIR  = $(MBEDTLS_ROOT)/library
 MBEDTLS_INCDIR  = $(MBEDTLS_ROOT)/include
 MBEDTLS_CFLAGS  = -I$(MBEDTLS_ROOT)/include \
                   -DMBEDTLS_CONFIG_FILE='"mbedtls_psp_config.h"' \
-                  -include limits.h
+                  $(if $(filter %.S,$<),,-include limits.h)
 
 MBEDTLS_NAMES = aes asn1parse asn1write base64 bignum cipher cipher_wrap \
                 constant_time ctr_drbg ecdh ecp ecp_curves entropy error gcm md md5 oid pem pk pk_wrap pkparse pkwrite \
