@@ -90,8 +90,8 @@ int netconf_ui_run(void)
     netconf.base.fontThread     = 40;
     netconf.base.soundThread    = 40;
 
-    /* Use the last-used AP if available (FW >= 200), fallback to CONNECTAP */
-    netconf.action = PSP_NETCONF_ACTION_CONNECTAP_LASTUSED;
+    /* Show the AP picker supported by the standard PSPSDK. */
+    netconf.action = PSP_NETCONF_ACTION_CONNECTAP;
 
     /* Launch the network configuration utility ---------------------------- */
     ret = sceUtilityNetconfInitStart(&netconf);

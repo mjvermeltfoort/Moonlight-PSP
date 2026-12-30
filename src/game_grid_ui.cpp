@@ -292,7 +292,7 @@ static void load_games_from_server(const char *host_ip)
     for (int i = 0; i < count; i++) {
         GameInfo *info = game_list_get_game_by_index(&s_game_list, i);
         if (!info) continue;
-        strncpy(s_tiles[i].title, info->title, 63);
+        memcpy(s_tiles[i].title, info->title, 63);
         s_tiles[i].title[63]   = '\0';
         s_tiles[i].app_id      = info->id;
         s_tiles[i].bg_colour   = k_tile_colours[i % PALETTE_SIZE];

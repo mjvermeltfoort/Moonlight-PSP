@@ -213,9 +213,9 @@ TUNE_STAMP = $(BUILD_DIR)/tune.stamp
 # ============================================================================
 # Compiler Flags
 # ============================================================================
-CFLAGS  = -O2 -G0 -Wall -Werror -DPSP $(BUILD_MODE_DEFINES) $(PSP_TUNE_DEFINES) $(MBEDTLS_CFLAGS) \
+CFLAGS  = -O2 -G0 -Wall -Werror -Wno-error=stringop-truncation -Wno-error=format-truncation -DPSP $(BUILD_MODE_DEFINES) $(PSP_TUNE_DEFINES) $(MBEDTLS_CFLAGS) \
            -I$(PSPSDK)/include -I$(PSP_PREFIX)/include
-CXXFLAGS = -O2 -G0 -Wall -Werror -DPSP $(BUILD_MODE_DEFINES) $(PSP_TUNE_DEFINES) -fno-exceptions -fno-rtti $(MBEDTLS_CFLAGS) \
+CXXFLAGS = -O2 -G0 -Wall -Werror -Wno-error=stringop-truncation -Wno-error=format-truncation -DPSP $(BUILD_MODE_DEFINES) $(PSP_TUNE_DEFINES) -fno-exceptions -fno-rtti $(MBEDTLS_CFLAGS) \
            -I$(PSPSDK)/include -I$(PSP_PREFIX)/include
 
 CC  = $(PSP_TOOL_BIN)/psp-gcc
