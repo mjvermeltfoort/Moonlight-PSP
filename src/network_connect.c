@@ -313,6 +313,17 @@ static int ipv4_is_public_literal(const char *ip)
 
 static int rtsp_should_force_selected_host(const char *session_host)
 {
+    /* A hotspot proxy can reach a CGNAT address that the PSP cannot.
+     * Keep the selected endpoint for LAN-to-tailnet sessions. */
+    unsigned int a, b, c, d;
+    if (parse_ipv4_literal(session_host, &a, &b, &c, &d) == 0 &&
+        a == 100 && b >= 64 && b <= 127 &&
+        parse_ipv4_literal(g_sunshine_host, &a, &b, &c, &d) == 0 &&
+        (a == 10 || (a == 172 && b >= 16 && b <= 31) ||
+         (a == 192 && b == 168))) {
+        return 1;
+    }
+
     return ipv4_is_public_literal(g_sunshine_host) &&
            ipv4_is_private_or_unroutable(session_host);
 }
