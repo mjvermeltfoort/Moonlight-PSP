@@ -1,6 +1,8 @@
 #include "psp_avc_session.h"
 #include <pspkernel.h>
 #include <pspmodulemgr.h>
+/* Exported by ModuleMgrForUser but absent from some SDK headers. */
+extern SceUID sceKernelGetModuleId(void);
 #include <pspsysmem.h>
 #include <psputility.h>
 #include <malloc.h>

@@ -191,8 +191,10 @@ int psp_avc_submit(PspAvcSession *s,const AvcPacketizedAu *au,
         AVC_TRACE("submit before AvcDecode au_size=%u thread=%08X priority=%d stack_free=%d",
             (unsigned)((SceMpegAu*)s->au)->iAuSize,(unsigned)sceKernelGetThreadId(),
             sceKernelGetThreadCurrentPriority(),sceKernelCheckThreadStack());
+        SceInt32 decoded = s->decode_state;
         r=sceMpegAvcDecode(&s->mpeg,(SceMpegAu*)s->au,512,NULL,
-                           &s->decode_state);
+                           &decoded);
+        s->decode_state = decoded;
         count=s->decode_state;
         AVC_TRACE("submit after AvcDecode result=%08X pictures=%d",(unsigned)r,count);
         AVC_RESULT("AvcDecode");
@@ -204,7 +206,8 @@ int psp_avc_submit(PspAvcSession *s,const AvcPacketizedAu *au,
 }
 int psp_avc_drain(PspAvcSession *s,const AvcStreamFormat *format,
                   PspAvcPictures *p) {
-    int r,count=0;
+    int r;
+    SceInt32 count=0;
     if(!format || prepare(s,(int)format->coded_width,
                            (int)format->coded_height,p)) return -1;
     sceKernelDcacheWritebackInvalidateAll();
